@@ -16,13 +16,39 @@ export default function Home() {
   const [language, setLanguage] = useState("English");
   const [messages, setMessages] = useState<{ role: string; text: string }[]>([]);
   const [active, setActive] = useState("Home");
+  const [sending, setSending] = useState(false);
 
-  function sendMessage(event: FormEvent<HTMLFormElement>) {
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = prompt.trim();
-    if (!value) return;
-    setMessages((current) => [...current, { role: "You", text: value }, { role: "ONEWORLD", text: "Your request is ready. Connect a server-side AI provider to enable live AI responses. Your message stays in this demo session." }]);
+    if (!value || sending) return;
+
+    const nextMessages = [...messages, { role: "You", text: value }];
+    setMessages(nextMessages);
     setPrompt("");
+    setSending(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          language,
+          messages: nextMessages.slice(-12).map((message) => ({
+            role: message.role === "You" ? "user" : "assistant",
+            content: message.text,
+          })),
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      setMessages((current) => [...current, { role: "ONEWORLD", text: data.answer }]);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not reach ONEWORLD. Please try again.";
+      setMessages((current) => [...current, { role: "ONEWORLD", text: message }]);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -56,7 +82,7 @@ export default function Home() {
           <section className="assistant-card">
             <div className="assistant-glow" />
             <div className="assistant-top"><div className="assistant-symbol">✳</div><div><span className="assistant-kicker">YOUR EVERYDAY ASSISTANT</span><h2>What can I help you with?</h2></div><span className="online-label"><i /> READY TO HELP</span></div>
-            <form className="prompt-box" onSubmit={sendMessage}><textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Ask me anything… plan your day, learn a skill, write something, or solve a problem." aria-label="Ask ONEWORLD" rows={2} /><div className="prompt-footer"><span className="prompt-hint">↵ Enter to send · Your assistant, your pace</span><button className="send-button" type="submit" aria-label="Send message">↑</button></div></form>
+            <form className="prompt-box" onSubmit={sendMessage}><textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Ask me anything… plan your day, learn a skill, write something, or solve a problem." aria-label="Ask ONEWORLD" rows={2} /><div className="prompt-footer"><span className="prompt-hint">{sending ? "ONEWORLD is thinking…" : "↵ Enter to send · Your assistant, your pace"}</span><button className="send-button" type="submit" aria-label="Send message" disabled={sending || !prompt.trim()}>{sending ? "…" : "↑"}</button></div></form>
             <div className="suggestions">{suggestions.map((s) => <button key={s} onClick={() => setPrompt(s)}>{s}<span>↗</span></button>)}</div>
             {messages.length > 0 && <div className="conversation" aria-live="polite">{messages.map((m, i) => <div className={m.role === "You" ? "message user-message" : "message"} key={i}><strong>{m.role}</strong><p>{m.text}</p></div>)}</div>}
           </section>
