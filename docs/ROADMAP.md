@@ -17,7 +17,10 @@
 ## Milestone 3 — Personal productivity
 - [x] Structured Life Intelligence plan endpoint (suggestions only; no actions executed)
 - Authentication and profile preferences
-- Tasks, notes and reminders
+- [x] Browser-local task list with completion and delete controls (prototype; no account sync)
+- [x] Manual expense log and total (prototype; no bank connection)
+- [x] Document metadata index (prototype; no file upload or encryption)
+- Notes and reminders with authenticated sync and notification scheduling
 - Time-zone-aware notification scheduling
 - User data export and deletion
 
