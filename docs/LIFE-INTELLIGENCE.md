@@ -7,7 +7,7 @@ The `POST /api/life-plan` endpoint turns a plain-language goal into a structured
 - Three to eight steps with estimated durations.
 - Up to four optional proposed actions from a small allow-list: `create_task`, `set_reminder`, and `save_note`.
 
-The endpoint is deliberately a **planner, not an executor**. Proposed actions are suggestions only. They are not written to a database, scheduled, sent to another person, or applied to an account. A future task/reminder service must authenticate the user, validate ownership and permissions, show the exact action, and obtain explicit confirmation before execution.
+The endpoint is deliberately a **planner, not an executor**. In the dashboard, the user can explicitly confirm supported `create_task` proposals to add them to the local My Life list, or `save_note` proposals to add a title to the local Smart Vault metadata index. These local actions use a browser confirmation dialog. `set_reminder` remains a non-executable suggestion until a real notification service is connected. Proposed actions are suggestions only. They are not written to a database, scheduled, sent to another person, or applied to an account. A future task/reminder service must authenticate the user, validate ownership and permissions, show the exact action, and obtain explicit confirmation before execution.
 
 ## API
 
