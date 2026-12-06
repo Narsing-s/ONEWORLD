@@ -22,6 +22,10 @@ The first milestone establishes the responsive web experience, design system, as
 - backend — database migrations and server functions (planned)
 - docs — architecture, security and product documentation
 
+## Account setup
+
+See [docs/SETUP-AUTH.md](docs/SETUP-AUTH.md) for Supabase email authentication, redirect configuration and the RLS migration. The account screen displays setup guidance until the public Supabase URL and anon/publishable key are configured. Never commit service-role keys.
+
 ## Local development
 npm install
 npm run dev
