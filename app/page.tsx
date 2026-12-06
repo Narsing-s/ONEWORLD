@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
 
 const tools = [
   { icon: "✦", title: "Ask anything", detail: "Get help, ideas and clear explanations", tone: "violet" },
@@ -152,7 +153,7 @@ export default function Home() {
         </nav>
         <div className="sidebar-bottom">
           <div className="privacy-card"><span className="privacy-icon">◇</span><div><strong>Your space, your rules</strong><p>Privacy comes first. You stay in control.</p></div></div>
-          <button className="profile-button"><span className="avatar">G</span><span><strong>Guest space</strong><small>Explore ONEWORLD</small></span><span className="more">···</span></button>
+          <Link className="profile-button" href="/login"><span className="avatar">G</span><span><strong>Sign in / Create account</strong><small>Sync your space when configured</small></span><span className="more">↗</span></Link>
         </div>
       </aside>
 
