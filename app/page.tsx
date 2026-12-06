@@ -116,6 +116,20 @@ export default function Home() {
     }
   }
 
+  function applyProposedAction(action: { type: string; title: string; detail: string }) {
+    if (action.type !== "create_task" && action.type !== "save_note") return;
+    const destination = action.type === "create_task" ? "your My Life task list" : "your Smart Vault notes index";
+    if (!window.confirm(`Add "${action.title}" to ${destination}? This will save it only in this browser.`)) return;
+    const now = new Date().toISOString();
+    if (action.type === "create_task") {
+      setTasks((items) => [{ id: crypto.randomUUID(), title: action.title, done: false, createdAt: now }, ...items]);
+      setActive("My Life");
+    } else {
+      setVaultItems((items) => [{ id: crypto.randomUUID(), title: action.title, category: "AI note", createdAt: now }, ...items]);
+      setActive("Smart Vault");
+    }
+  }
+
   async function createLifePlan(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!planGoal.trim() || planning) return;
@@ -178,7 +192,7 @@ export default function Home() {
             <div className="life-heading"><div><span className="eyebrow">ONEWORLD LIFE INTELLIGENCE</span><h2>Turn a goal into a clear next step.</h2><p>Describe what is on your mind. Get a practical plan with suggested next actions.</p></div><span className="life-mark">✧</span></div>
             <form className="life-form" onSubmit={createLifePlan}><textarea value={planGoal} onChange={(e) => setPlanGoal(e.target.value)} rows={2} maxLength={1800} placeholder="For example: Help me balance work, MuleSoft learning and interview preparation this week." aria-label="Describe what you want to plan" /><div className="life-form-footer"><span>{planning ? "Building your plan…" : "Your plan stays a suggestion until you choose what to do."}</span><button type="submit" disabled={planning || !planGoal.trim()}>{planning ? "Please wait…" : "Build my plan ↗"}</button></div></form>
             {planError && <p className="plan-error" role="alert">{planError}</p>}
-            {plan && <div className="plan-result" aria-live="polite"><div className="plan-result-heading"><div><span className="eyebrow">YOUR PLAN</span><h3>{plan.title}</h3><p>{plan.summary}</p></div><span className="plan-count">{plan.steps.length} STEPS</span></div><ol className="plan-steps">{plan.steps.map((step, index) => <li key={index}><span className="step-number">{index + 1}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div><small>{step.durationMinutes} min</small></li>)}</ol>{plan.proposedActions.length > 0 && <div className="proposed-actions"><strong>Suggested next actions</strong>{plan.proposedActions.map((action, index) => <div key={index}><span>{action.title}</span><small>{action.type.replace("_", " ")} · confirmation required</small><p>{action.detail}</p></div>)}</div>}<p className="plan-disclaimer">Suggestions only. Nothing has been saved, scheduled or executed.</p></div>}
+            {plan && <div className="plan-result" aria-live="polite"><div className="plan-result-heading"><div><span className="eyebrow">YOUR PLAN</span><h3>{plan.title}</h3><p>{plan.summary}</p></div><span className="plan-count">{plan.steps.length} STEPS</span></div><ol className="plan-steps">{plan.steps.map((step, index) => <li key={index}><span className="step-number">{index + 1}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div><small>{step.durationMinutes} min</small></li>)}</ol>{plan.proposedActions.length > 0 && <div className="proposed-actions"><strong>Suggested next actions</strong>{plan.proposedActions.map((action, index) => <div key={index}><span>{action.title}</span><small>{action.type.replaceAll("_", " ")} · {action.requiresConfirmation ? "confirmation required" : "suggestion"}</small><p>{action.detail}</p>{action.type === "create_task" || action.type === "save_note" ? <button type="button" className="apply-action" onClick={() => applyProposedAction(action)}>{action.type === "create_task" ? "Add to My Life tasks" : "Save to Vault notes"} ↗</button> : <span className="action-unavailable">Reminder scheduling is not connected yet.</span>}</div>)}</div>}<p className="plan-disclaimer">Only actions you explicitly confirm are added to this browser. Reminders are suggestions until notification scheduling is connected.</p></div>}
           </section>
 
           <div className="section-heading"><div><span className="eyebrow">A GOOD PLACE TO START</span><h2>Little things. Big possibilities.</h2></div><button className="view-all" onClick={() => setActive("AI Assistant")}>Explore your space <span>↗</span></button></div>
