@@ -1,13 +1,14 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [confirmationError, setConfirmationError] = useState(false);
+  useEffect(() => { setConfirmationError(new URLSearchParams(window.location.search).get("error") === "confirmation"); }, []);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -54,7 +55,7 @@ export default function LoginPage() {
       <span className="eyebrow">YOUR SPACE, YOUR WAY</span>
       <h1>{mode === "signin" ? "Welcome back." : "Create your space."}</h1>
       <p className="auth-intro">One account for your everyday tools, learning and personal plans.</p>
-      {searchParams.get("error") === "confirmation" && <p className="auth-error">That confirmation link could not be completed. Please request a fresh email and try again.</p>}
+      {confirmationError && <p className="auth-error">That confirmation link could not be completed. Please request a fresh email and try again.</p>}
       {notConfigured ? <div className="auth-setup"><strong>Account sign-in is ready to configure.</strong><p>Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to your deployment environment, then redeploy. No account data is collected before setup.</p></div> : <>
         <form className="auth-form" onSubmit={submit}>
           <label>Email address<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></label>
