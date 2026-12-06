@@ -41,6 +41,10 @@ Never execute arbitrary model-generated code or SQL. Never expose provider secre
 
 Keep domain rules and API contracts platform-neutral. The web and Android clients should share types and design tokens, while using platform-appropriate navigation, accessibility and secure storage.
 
+## Current local-first module prototypes
+
+The web UI currently includes browser-local task tracking, manual expense entries and a document metadata index. These use browser local storage on the current device only. They are prototypes, not account-backed services: they do not sync across devices, provide encrypted document storage, connect to banks, or schedule notifications. Users should not enter sensitive identity or financial account details. The Smart Vault index stores document titles and categories only; it does not upload files.
+
 ## MVP boundaries
 
-The current web app is a UI foundation with a local demo conversation. It does not claim to provide live AI, persistent accounts, document storage, financial connectivity or emergency dispatch. Those capabilities must be implemented and security-reviewed before being advertised as operational.
+The current web app is a UI foundation with a server-side AI adapter and local-first module prototypes. Live AI requires deployment secrets. It does not yet provide authenticated persistent accounts, cross-device sync, secure document storage, financial connectivity or emergency dispatch. Those capabilities must be implemented and security-reviewed before being advertised as operational.
