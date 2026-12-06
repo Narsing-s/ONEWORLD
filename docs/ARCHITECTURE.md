@@ -41,6 +41,10 @@ Never execute arbitrary model-generated code or SQL. Never expose provider secre
 
 Keep domain rules and API contracts platform-neutral. The web and Android clients should share types and design tokens, while using platform-appropriate navigation, accessibility and secure storage.
 
+## Authentication and private data foundation
+
+Supabase SSR helpers, email sign-up/sign-in, confirmation callback and session-refresh middleware are included. The initial SQL migration defines profiles, tasks, expenses and document metadata with Row Level Security ownership policies. These capabilities remain inactive until the operator configures the public Supabase URL/key, configures allowed redirect URLs, and applies the migration. The current task, expense and vault UI remains browser-local; it does not sync automatically to these tables.
+
 ## Current local-first module prototypes
 
 The web UI currently includes browser-local task tracking, manual expense entries and a document metadata index. These use browser local storage on the current device only. They are prototypes, not account-backed services: they do not sync across devices, provide encrypted document storage, connect to banks, or schedule notifications. Users should not enter sensitive identity or financial account details. The Smart Vault index stores document titles and categories only; it does not upload files.
