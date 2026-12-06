@@ -51,6 +51,12 @@ export default function Home() {
   useEffect(() => { if (storageReady) localStorage.setItem("oneworld.expenses.v1", JSON.stringify(expenses)); }, [expenses, storageReady]);
   useEffect(() => { if (storageReady) localStorage.setItem("oneworld.vault-index.v1", JSON.stringify(vaultItems)); }, [vaultItems, storageReady]);
 
+  useEffect(() => {
+    if (active === "Home") return;
+    const selector = active === "AI Assistant" ? ".assistant-card" : ".module-panel";
+    document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [active]);
+
   function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const title = taskDraft.trim();
