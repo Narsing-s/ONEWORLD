@@ -15,6 +15,7 @@
 - Clear fallback behavior when AI is unavailable
 
 ## Milestone 3 — Personal productivity
+- [x] Structured Life Intelligence plan endpoint (suggestions only; no actions executed)
 - Authentication and profile preferences
 - Tasks, notes and reminders
 - Time-zone-aware notification scheduling
